@@ -71,8 +71,45 @@ const generateFullPeriodicTable = () => {
     "Nh", "Fl", "Mc", "Lv", "Ts", "Og"
   ];
 
+  // Canonical English and Persian names for all 118 elements, keyed by symbol.
+  const ELEMENT_NAMES = {
+    H: ["Hydrogen", "هیدروژن"], He: ["Helium", "هلیوم"], Li: ["Lithium", "لیتیم"], Be: ["Beryllium", "بریلیم"],
+    B: ["Boron", "بور"], C: ["Carbon", "کربن"], N: ["Nitrogen", "نیتروژن"], O: ["Oxygen", "اکسیژن"],
+    F: ["Fluorine", "فلوئور"], Ne: ["Neon", "نئون"], Na: ["Sodium", "سدیم"], Mg: ["Magnesium", "منیزیم"],
+    Al: ["Aluminium", "آلومینیوم"], Si: ["Silicon", "سیلیسیم"], P: ["Phosphorus", "فسفر"], S: ["Sulfur", "گوگرد"],
+    Cl: ["Chlorine", "کلر"], Ar: ["Argon", "آرگون"], K: ["Potassium", "پتاسیم"], Ca: ["Calcium", "کلسیم"],
+    Sc: ["Scandium", "اسکاندیم"], Ti: ["Titanium", "تیتانیم"], V: ["Vanadium", "وانادیم"], Cr: ["Chromium", "کروم"],
+    Mn: ["Manganese", "منگنز"], Fe: ["Iron", "آهن"], Co: ["Cobalt", "کبالت"], Ni: ["Nickel", "نیکل"],
+    Cu: ["Copper", "مس"], Zn: ["Zinc", "روی"], Ga: ["Gallium", "گالیم"], Ge: ["Germanium", "ژرمانیم"],
+    As: ["Arsenic", "آرسنیک"], Se: ["Selenium", "سلنیم"], Br: ["Bromine", "برم"], Kr: ["Krypton", "کریپتون"],
+    Rb: ["Rubidium", "روبیدیم"], Sr: ["Strontium", "استرانسیم"], Y: ["Yttrium", "ایتریم"], Zr: ["Zirconium", "زیرکونیم"],
+    Nb: ["Niobium", "نیوبیم"], Mo: ["Molybdenum", "مولیبدن"], Tc: ["Technetium", "تکنسیم"], Ru: ["Ruthenium", "روتنیم"],
+    Rh: ["Rhodium", "رودیم"], Pd: ["Palladium", "پالادیم"], Ag: ["Silver", "نقره"], Cd: ["Cadmium", "کادمیم"],
+    In: ["Indium", "ایندیم"], Sn: ["Tin", "قلع"], Sb: ["Antimony", "آنتیموان"], Te: ["Tellurium", "تلوریم"],
+    I: ["Iodine", "ید"], Xe: ["Xenon", "زنون"], Cs: ["Caesium", "سزیم"], Ba: ["Barium", "باریم"],
+    La: ["Lanthanum", "لانتان"], Ce: ["Cerium", "سریم"], Pr: ["Praseodymium", "پراسئودیمیم"], Nd: ["Neodymium", "نئودیمیم"],
+    Pm: ["Promethium", "پرومتیم"], Sm: ["Samarium", "ساماریم"], Eu: ["Europium", "اروپیم"], Gd: ["Gadolinium", "گادولینیم"],
+    Tb: ["Terbium", "تربیم"], Dy: ["Dysprosium", "دیسپروزیم"], Ho: ["Holmium", "هولمیم"], Er: ["Erbium", "اربیم"],
+    Tm: ["Thulium", "تولیم"], Yb: ["Ytterbium", "ایتربیم"], Lu: ["Lutetium", "لوتتیم"], Hf: ["Hafnium", "هافنیم"],
+    Ta: ["Tantalum", "تانتالوم"], W: ["Tungsten", "تنگستن"], Re: ["Rhenium", "رنیم"], Os: ["Osmium", "اسمیم"],
+    Ir: ["Iridium", "ایریدیم"], Pt: ["Platinum", "پلاتین"], Au: ["Gold", "طلا"], Hg: ["Mercury", "جیوه"],
+    Tl: ["Thallium", "تالیم"], Pb: ["Lead", "سرب"], Bi: ["Bismuth", "بیسموت"], Po: ["Polonium", "پولونیم"],
+    At: ["Astatine", "استاتین"], Rn: ["Radon", "رادون"], Fr: ["Francium", "فرانسیم"], Ra: ["Radium", "رادیم"],
+    Ac: ["Actinium", "اکتینیم"], Th: ["Thorium", "توریم"], Pa: ["Protactinium", "پروتاکتینیم"], U: ["Uranium", "اورانیم"],
+    Np: ["Neptunium", "نپتونیم"], Pu: ["Plutonium", "پلوتونیم"], Am: ["Americium", "آمریسیم"], Cm: ["Curium", "کوریوم"],
+    Bk: ["Berkelium", "برکلیم"], Cf: ["Californium", "کالیفرنیم"], Es: ["Einsteinium", "اینشتینیم"], Fm: ["Fermium", "فرمیم"],
+    Md: ["Mendelevium", "مندلیفیم"], No: ["Nobelium", "نوبلیم"], Lr: ["Lawrencium", "لورنسیم"], Rf: ["Rutherfordium", "رادرفوردیم"],
+    Db: ["Dubnium", "دوبنیم"], Sg: ["Seaborgium", "سیبورگیم"], Bh: ["Bohrium", "بوریم"], Hs: ["Hassium", "هاسیم"],
+    Mt: ["Meitnerium", "مایتنریم"], Ds: ["Darmstadtium", "دارمشتاتیم"], Rg: ["Roentgenium", "رونتگنیم"], Cn: ["Copernicium", "کوپرنیسیم"],
+    Nh: ["Nihonium", "نیهونیم"], Fl: ["Flerovium", "فلروویم"], Mc: ["Moscovium", "مسکوویم"], Lv: ["Livermorium", "لیورموریم"],
+    Ts: ["Tennessine", "تنسین"], Og: ["Oganesson", "اوگانسون"]
+  };
+
   const positions = (n) => {
     if (n === 1) return { group: 1, period: 1 };
+    // La and Ac occupy group 3 in the main table; the detached rows begin at Ce and Th.
+    if (n === 57) return { group: 3, period: 6 };
+    if (n === 89) return { group: 3, period: 7 };
     if (n === 2) return { group: 18, period: 1 };
     if (n >= 3 && n <= 4) return { group: n - 2, period: 2 };
     if (n >= 5 && n <= 10) return { group: n + 8, period: 2 };
@@ -81,16 +118,16 @@ const generateFullPeriodicTable = () => {
     if (n >= 19 && n <= 36) return { group: n - 18, period: 4 };
     if (n >= 37 && n <= 54) return { group: n - 36, period: 5 };
     if (n >= 55 && n <= 56) return { group: n - 54, period: 6 };
-    if (n >= 57 && n <= 71) return { group: n - 54, period: 8 };
+    if (n >= 58 && n <= 71) return { group: n - 54, period: 8 };
     if (n >= 72 && n <= 86) return { group: n - 68, period: 6 };
     if (n >= 87 && n <= 88) return { group: n - 86, period: 7 };
-    if (n >= 89 && n <= 103) return { group: n - 86, period: 9 };
+    if (n >= 90 && n <= 103) return { group: n - 86, period: 9 };
     return { group: n - 100, period: 7 };
   };
 
   const categoryFor = (n, group) => {
-    if (n >= 57 && n <= 71) return "lanthanide";
-    if (n >= 89 && n <= 103) return "actinide";
+    if (n >= 58 && n <= 71) return "lanthanide";
+    if (n >= 90 && n <= 103) return "actinide";
     if (group === 1) return "alkali";
     if (group === 2) return "alkaline";
     if (group >= 3 && group <= 12) return "transition";
@@ -112,6 +149,8 @@ const generateFullPeriodicTable = () => {
     if (existing) {
       return {
         ...existing,
+        nameEN: ELEMENT_NAMES[symbol][0],
+        nameFA: ELEMENT_NAMES[symbol][1],
         s: symbol,
         group: position.group,
         period: position.period,
@@ -123,8 +162,8 @@ const generateFullPeriodicTable = () => {
     return {
       n,
       s: symbol,
-      nameEN: `Element ${n}`,
-      nameFA: `عنصر ${n}`,
+      nameEN: ELEMENT_NAMES[symbol][0],
+      nameFA: ELEMENT_NAMES[symbol][1],
       mass: null,
       cat: categoryFor(n, position.group),
       group: position.group,
@@ -638,8 +677,12 @@ export default function App() {
 
             {/* Periodic Table Grid */}
             <div className="bg-[#0f172a]/90 p-4 rounded-3xl border border-slate-800 shadow-2xl overflow-x-auto">
-              <div className="min-w-[1050px] grid grid-cols-18 auto-rows-[76px] gap-1.5 text-center">
-                {ALL_ELEMENTS.map(elem => {
+              <div className="min-w-[1050px]">
+                <div className="grid gap-1.5 mb-2 text-center text-xs text-slate-300" style={{ gridTemplateColumns: 'repeat(18, minmax(0, 1fr))' }}>
+                  {Array.from({ length: 18 }, (_, index) => <div key={index + 1}>{index + 1}</div>)}
+                </div>
+                <div className="grid auto-rows-[76px] gap-1.5 text-center" style={{ gridTemplateColumns: 'repeat(18, minmax(0, 1fr))', gridTemplateRows: 'repeat(7, 76px)' }}>
+                {ALL_ELEMENTS.filter(elem => elem.period <= 7).map(elem => {
                   const query = ptSearch.trim().toLowerCase();
                   const matchSearch = !query ||
                                       elem.s.toLowerCase().includes(query) ||
@@ -668,10 +711,35 @@ export default function App() {
                     >
                       <span className="text-[9px] opacity-70 self-start font-mono">{elem.n}</span>
                       <span className="text-base font-black tracking-tight">{elem.s}</span>
+                      <span className="text-[8px] leading-none opacity-80">{Number.isFinite(elem.mass) ? elem.mass : '—'}</span>
                       <span className="text-[9px] leading-tight line-clamp-2 font-medium">{t(elem.nameEN, elem.nameFA)}</span>
                     </div>
                   );
                 })}
+                </div>
+
+                <div className="mt-5 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1.5 text-center items-center">
+                  <div className="col-span-3 text-[10px] text-slate-400 text-right pr-2">{t('Lanthanides', 'لانتانیدها')}</div>
+                  {ALL_ELEMENTS.filter(elem => elem.cat === 'lanthanide').map(elem => {
+                    const query = ptSearch.trim().toLowerCase();
+                    const matchSearch = !query || elem.s.toLowerCase().includes(query) || elem.nameEN.toLowerCase().includes(query) || elem.nameFA.toLowerCase().includes(query) || String(elem.n) === query;
+                    const matchCat = ptFilterCat === 'all' || elem.cat === ptFilterCat;
+                    return <button key={elem.n} onClick={() => { setSelectedElement(elem); setElementModalOpen(true); }} className={`h-[76px] min-w-0 p-1 rounded-lg border flex flex-col justify-between ${CATEGORY_COLORS[elem.cat]} ${matchSearch && matchCat ? 'opacity-100' : 'opacity-20'}`}>
+                      <span className="text-[9px] self-start">{elem.n}</span><span className="text-base font-black">{elem.s}</span><span className="text-[8px]">{Number.isFinite(elem.mass) ? elem.mass : '—'}</span><span className="text-[9px] truncate">{t(elem.nameEN, elem.nameFA)}</span>
+                    </button>;
+                  })}
+                </div>
+                <div className="mt-2 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1.5 text-center items-center">
+                  <div className="col-span-3 text-[10px] text-slate-400 text-right pr-2">{t('Actinides', 'اکتینیدها')}</div>
+                  {ALL_ELEMENTS.filter(elem => elem.cat === 'actinide').map(elem => {
+                    const query = ptSearch.trim().toLowerCase();
+                    const matchSearch = !query || elem.s.toLowerCase().includes(query) || elem.nameEN.toLowerCase().includes(query) || elem.nameFA.toLowerCase().includes(query) || String(elem.n) === query;
+                    const matchCat = ptFilterCat === 'all' || elem.cat === ptFilterCat;
+                    return <button key={elem.n} onClick={() => { setSelectedElement(elem); setElementModalOpen(true); }} className={`h-[76px] min-w-0 p-1 rounded-lg border flex flex-col justify-between ${CATEGORY_COLORS[elem.cat]} ${matchSearch && matchCat ? 'opacity-100' : 'opacity-20'}`}>
+                      <span className="text-[9px] self-start">{elem.n}</span><span className="text-base font-black">{elem.s}</span><span className="text-[8px]">{Number.isFinite(elem.mass) ? elem.mass : '—'}</span><span className="text-[9px] truncate">{t(elem.nameEN, elem.nameFA)}</span>
+                    </button>;
+                  })}
+                </div>
               </div>
             </div>
 
@@ -988,5 +1056,6 @@ export default function App() {
     </div>
   );
 }
+
 
 
