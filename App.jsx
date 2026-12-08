@@ -71,40 +71,6 @@ const generateFullPeriodicTable = () => {
     "Nh", "Fl", "Mc", "Lv", "Ts", "Og"
   ];
 
-  // Canonical English and Persian names for all 118 elements, keyed by symbol.
-  const ELEMENT_NAMES = {
-    H: ["Hydrogen", "هیدروژن"], He: ["Helium", "هلیوم"], Li: ["Lithium", "لیتیوم"], Be: ["Beryllium", "بریلیوم"],
-    B: ["Boron", "بور"], C: ["Carbon", "کربن"], N: ["Nitrogen", "نیتروژن"], O: ["Oxygen", "اکسیژن"],
-    F: ["Fluorine", "فلوئور"], Ne: ["Neon", "نئون"], Na: ["Sodium", "سدیم"], Mg: ["Magnesium", "منیزیم"],
-    Al: ["Aluminium", "آلومینیوم"], Si: ["Silicon", "سیلیسیم"], P: ["Phosphorus", "فسفر"], S: ["Sulfur", "گوگرد"],
-    Cl: ["Chlorine", "کلر"], Ar: ["Argon", "آرگون"], K: ["Potassium", "پتاسیم"], Ca: ["Calcium", "کلسیم"],
-    Sc: ["Scandium", "اسکاندیم"], Ti: ["Titanium", "تیتانیم"], V: ["Vanadium", "وانادیم"], Cr: ["Chromium", "کروم"],
-    Mn: ["Manganese", "منگنز"], Fe: ["Iron", "آهن"], Co: ["Cobalt", "کبالت"], Ni: ["Nickel", "نیکل"],
-    Cu: ["Copper", "مس"], Zn: ["Zinc", "روی"], Ga: ["Gallium", "گالیم"], Ge: ["Germanium", "ژرمانیم"],
-    As: ["Arsenic", "آرسنیک"], Se: ["Selenium", "سلنیم"], Br: ["Bromine", "برم"], Kr: ["Krypton", "کریپتون"],
-    Rb: ["Rubidium", "روبیدیم"], Sr: ["Strontium", "استرانسیم"], Y: ["Yttrium", "ایتریم"], Zr: ["Zirconium", "زیرکونیم"],
-    Nb: ["Niobium", "نیوبیم"], Mo: ["Molybdenum", "مولیبدن"], Tc: ["Technetium", "تکنسیم"], Ru: ["Ruthenium", "روتنیم"],
-    Rh: ["Rhodium", "رودیم"], Pd: ["Palladium", "پالادیم"], Ag: ["Silver", "نقره"], Cd: ["Cadmium", "کادمیم"],
-    In: ["Indium", "ایندیم"], Sn: ["Tin", "قلع"], Sb: ["Antimony", "آنتیموان"], Te: ["Tellurium", "تلوریم"],
-    I: ["Iodine", "ید"], Xe: ["Xenon", "زنون"], Cs: ["Caesium", "سزیم"], Ba: ["Barium", "باریم"],
-    La: ["Lanthanum", "لانتان"], Ce: ["Cerium", "سریم"], Pr: ["Praseodymium", "پراسئودیمیم"], Nd: ["Neodymium", "نئودیمیم"],
-    Pm: ["Promethium", "پرومتیوم"], Sm: ["Samarium", "ساماریم"], Eu: ["Europium", "اروپیم"], Gd: ["Gadolinium", "گادولینیم"],
-    Tb: ["Terbium", "تربیم"], Dy: ["Dysprosium", "دیسپروزیم"], Ho: ["Holmium", "هولمیم"], Er: ["Erbium", "اربیم"],
-    Tm: ["Thulium", "تولیم"], Yb: ["Ytterbium", "ایتربیم"], Lu: ["Lutetium", "لوتتیم"], Hf: ["Hafnium", "هافنیم"],
-    Ta: ["Tantalum", "تانتالوم"], W: ["Tungsten", "تنگستن"], Re: ["Rhenium", "رنیم"], Os: ["Osmium", "اسمیم"],
-    Ir: ["Iridium", "ایریدیم"], Pt: ["Platinum", "پلاتین"], Au: ["Gold", "طلا"], Hg: ["Mercury", "جیوه"],
-    Tl: ["Thallium", "تالیم"], Pb: ["Lead", "سرب"], Bi: ["Bismuth", "بیسموت"], Po: ["Polonium", "پولونیم"],
-    At: ["Astatine", "استاتین"], Rn: ["Radon", "رادون"], Fr: ["Francium", "فرانسیم"], Ra: ["Radium", "رادیم"],
-    Ac: ["Actinium", "اکتینیم"], Th: ["Thorium", "توریم"], Pa: ["Protactinium", "پروتاکتینیم"], U: ["Uranium", "اورانیم"],
-    Np: ["Neptunium", "نپتونیم"], Pu: ["Plutonium", "پلوتونیم"], Am: ["Americium", "آمریسیوم"], Cm: ["Curium", "کوریم"],
-    Bk: ["Berkelium", "برکلیوم"], Cf: ["Californium", "کالیفرنیوم"], Es: ["Einsteinium", "اینشتینیوم"], Fm: ["Fermium", "فرمیوم"],
-    Md: ["Mendelevium", "مندلیویوم"], No: ["Nobelium", "نوبلیوم"], Lr: ["Lawrencium", "لورنسیم"], Rf: ["Rutherfordium", "رادرفوردیم"],
-    Db: ["Dubnium", "دوبنیم"], Sg: ["Seaborgium", "سیبورگیم"], Bh: ["Bohrium", "بوریم"], Hs: ["Hassium", "هاسیم"],
-    Mt: ["Meitnerium", "مایتنریوم"], Ds: ["Darmstadtium", "دارمشتادتیوم"], Rg: ["Roentgenium", "رونتگنیوم"], Cn: ["Copernicium", "کوپرنیسیوم"],
-    Nh: ["Nihonium", "نیهونیم"], Fl: ["Flerovium", "فلروویوم"], Mc: ["Moscovium", "مسکوویوم"], Lv: ["Livermorium", "لیورموریوم"],
-    Ts: ["Tennessine", "تنسین"], Og: ["Oganesson", "اوگانسون"]
-  };
-
   const positions = (n) => {
     if (n === 1) return { group: 1, period: 1 };
     // La and Ac occupy group 3 in the main table; the detached rows begin at Ce and Th.
@@ -149,8 +115,6 @@ const generateFullPeriodicTable = () => {
     if (existing) {
       return {
         ...existing,
-        nameEN: ELEMENT_NAMES[symbol][0],
-        nameFA: ELEMENT_NAMES[symbol][1],
         s: symbol,
         group: position.group,
         period: position.period,
@@ -162,8 +126,8 @@ const generateFullPeriodicTable = () => {
     return {
       n,
       s: symbol,
-      nameEN: ELEMENT_NAMES[symbol][0],
-      nameFA: ELEMENT_NAMES[symbol][1],
+      nameEN: `Element ${n}`,
+      nameFA: `عنصر ${n}`,
       mass: null,
       cat: categoryFor(n, position.group),
       group: position.group,
@@ -522,7 +486,7 @@ export default function App() {
       </header>
 
       {/* NAVIGATION TABS */}
-      <nav className="bg-[#0f172a] border-b border-slate-800 px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <nav className="mobile-top-nav bg-[#0f172a] border-b border-slate-800 px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
         {[
           { id: 'periodic', labelEN: 'Periodic Table (118)', labelFA: 'جدول تناوبی (۱۱۸)', icon: Atom },
           { id: 'acidbase', labelEN: 'Acid–Base Lab', labelFA: 'مرکز اسید و باز', icon: FlaskConical },
@@ -551,7 +515,7 @@ export default function App() {
       </nav>
 
       {/* MAIN CONTENT AREA */}
-      <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto grid grid-cols-1 gap-6">
+      <main className="app-main flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto grid grid-cols-1 gap-6">
 
         {activeTab === 'atom' && (() => {
           const element = ALL_ELEMENTS.find(item => item.n === atomProtons);
@@ -677,11 +641,11 @@ export default function App() {
 
             {/* Periodic Table Grid */}
             <div className="bg-[#0f172a]/90 p-4 rounded-3xl border border-slate-800 shadow-2xl overflow-x-auto">
-              <div className="min-w-[1050px]" dir="ltr" style={{ direction: "ltr" }}>
-                <div dir="ltr" className="grid gap-1.5 mb-2 text-center text-xs text-slate-300" style={{ direction: "ltr", gridTemplateColumns: 'repeat(18, minmax(0, 1fr))' }}>
+              <div className="min-w-[1050px]">
+                <div className="grid gap-1.5 mb-2 text-center text-xs text-slate-300" style={{ gridTemplateColumns: 'repeat(18, minmax(0, 1fr))' }}>
                   {Array.from({ length: 18 }, (_, index) => <div key={index + 1}>{index + 1}</div>)}
                 </div>
-                <div dir="ltr" className="grid auto-rows-[76px] gap-1.5 text-center" style={{ direction: "ltr", gridTemplateColumns: 'repeat(18, minmax(0, 1fr))', gridTemplateRows: 'repeat(7, 76px)' }}>
+                <div className="grid auto-rows-[76px] gap-1.5 text-center" style={{ gridTemplateColumns: 'repeat(18, minmax(0, 1fr))', gridTemplateRows: 'repeat(7, 76px)' }}>
                 {ALL_ELEMENTS.filter(elem => elem.period <= 7).map(elem => {
                   const query = ptSearch.trim().toLowerCase();
                   const matchSearch = !query ||
@@ -718,7 +682,7 @@ export default function App() {
                 })}
                 </div>
 
-                <div dir="ltr" className="mt-5 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1.5 text-center items-center" style={{ direction: "ltr" }}>
+                <div className="mt-5 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1.5 text-center items-center">
                   <div className="col-span-3 text-[10px] text-slate-400 text-right pr-2">{t('Lanthanides', 'لانتانیدها')}</div>
                   {ALL_ELEMENTS.filter(elem => elem.cat === 'lanthanide').map(elem => {
                     const query = ptSearch.trim().toLowerCase();
@@ -729,7 +693,7 @@ export default function App() {
                     </button>;
                   })}
                 </div>
-                <div dir="ltr" className="mt-2 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1.5 text-center items-center" style={{ direction: "ltr" }}>
+                <div className="mt-2 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1.5 text-center items-center">
                   <div className="col-span-3 text-[10px] text-slate-400 text-right pr-2">{t('Actinides', 'اکتینیدها')}</div>
                   {ALL_ELEMENTS.filter(elem => elem.cat === 'actinide').map(elem => {
                     const query = ptSearch.trim().toLowerCase();
@@ -1047,6 +1011,33 @@ export default function App() {
         </section>
 
       </main>
+
+      {/* MOBILE ANDROID BOTTOM NAVIGATION */}
+      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+        {[
+          { id: 'periodic', labelEN: 'Periodic', labelFA: 'جدول', icon: Atom },
+          { id: 'atom', labelEN: 'Atom', labelFA: 'اتم‌ساز', icon: Atom },
+          { id: 'builder', labelEN: 'Molecule', labelFA: 'مولکول', icon: Zap },
+          { id: 'acidbase', labelEN: 'Lab', labelFA: 'آزمایشگاه', icon: FlaskConical },
+          { id: 'academy', labelEN: 'Academy', labelFA: 'دانشنامه', icon: BookOpen },
+          { id: 'quiz', labelEN: 'Quiz', labelFA: 'آزمون', icon: Lightbulb },
+        ].map(tab => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              aria-current={isActive ? 'page' : undefined}
+              className={`mobile-bottom-nav-item ${isActive ? 'is-active' : ''}`}
+            >
+              <Icon className="mobile-bottom-nav-icon" />
+              <span>{t(tab.labelEN, tab.labelFA)}</span>
+            </button>
+          );
+        })}
+      </nav>
 
       {/* FOOTER */}
       <footer className="border-t border-slate-800/80 bg-[#0b0f19] py-4 text-center text-xs text-slate-500">
