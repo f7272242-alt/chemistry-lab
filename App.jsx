@@ -284,6 +284,11 @@ export default function App() {
   const [ptSearch, setPtSearch] = useState('');
   const [ptFilterCat, setPtFilterCat] = useState('all');
 
+  // Nuclear atom builder inputs
+  const [atomProtons, setAtomProtons] = useState(6);
+  const [atomNeutrons, setAtomNeutrons] = useState(6);
+  const [atomElectrons, setAtomElectrons] = useState(6);
+
   // Atom Builder State
   const [workspaceAtoms, setWorkspaceAtoms] = useState({ H: 2, O: 1 });
   const [builderGuidance, setBuilderGuidance] = useState('');
@@ -483,6 +488,7 @@ export default function App() {
           { id: 'periodic', labelEN: 'Periodic Table (118)', labelFA: 'جدول تناوبی (۱۱۸)', icon: Atom },
           { id: 'acidbase', labelEN: 'Acid–Base Lab', labelFA: 'مرکز اسید و باز', icon: FlaskConical },
           { id: 'academy', labelEN: 'Chemistry Academy', labelFA: 'دانشنامهٔ شیمی', icon: BookOpen },
+          { id: 'atom', labelEN: 'Atom Builder', labelFA: 'اتم‌ساز', icon: Atom },
           { id: 'builder', labelEN: 'Molecule Builder', labelFA: 'مولکول‌ساز', icon: Zap },
           { id: 'quiz', labelEN: 'Reaction Quiz', labelFA: 'کوییز و آزمون', icon: Lightbulb },
         ].map(tab => {
@@ -507,6 +513,83 @@ export default function App() {
 
       {/* MAIN CONTENT AREA */}
       <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto grid grid-cols-1 gap-6">
+
+        {activeTab === 'atom' && (() => {
+          const element = ALL_ELEMENTS.find(item => item.n === atomProtons);
+          const massNumber = atomProtons + atomNeutrons;
+          const charge = atomProtons - atomElectrons;
+          const stableIsotopes = {
+            1: [1, 2], 2: [3, 4], 3: [6, 7], 4: [9], 5: [10, 11],
+            6: [12, 13], 7: [14, 15], 8: [16, 17, 18], 9: [19],
+            10: [20, 21, 22], 11: [23], 12: [24, 25, 26], 13: [27],
+            14: [28, 29, 30], 15: [31], 16: [32, 33, 34, 36],
+            17: [35, 37], 18: [36, 38, 40], 19: [39, 41],
+            20: [40, 42, 43, 44, 46], 26: [54, 56, 57, 58],
+            29: [63, 65], 30: [64, 66, 67, 68, 70],
+            47: [107, 109], 79: [197]
+          };
+          const knownStable = stableIsotopes[atomProtons];
+          const stability = knownStable
+            ? (knownStable.includes(massNumber) ? 'stable' : 'unstable')
+            : 'unknown';
+          const chargeLabel = charge === 0
+            ? t('Neutral atom', 'اتم خنثی')
+            : charge > 0
+              ? `${t('Positive ion', 'یون مثبت')} (+${charge})`
+              : `${t('Negative ion', 'یون منفی')} (${charge})`;
+          return (
+            <section className="bg-[#111827] p-5 md:p-7 rounded-3xl border border-cyan-500/20 shadow-xl space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                <div>
+                  <h2 className="text-xl font-black text-cyan-300">{t('Nuclear Atom Builder', 'اتم‌ساز هسته‌ای')}</h2>
+                  <p className="text-xs text-slate-400 mt-1">{t('Set protons, neutrons and electrons to identify an atom or ion.', 'تعداد پروتون، نوترون و الکترون را تعیین کن تا عنصر و یون شناسایی شود.')}</p>
+                </div>
+                <button onClick={() => { setAtomProtons(6); setAtomNeutrons(6); setAtomElectrons(6); }} className="px-3 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs hover:bg-slate-700">{t('Reset', 'بازنشانی')}</button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {[
+                  { label: t('Protons (p⁺)', 'پروتون (p⁺)'), value: atomProtons, setter: setAtomProtons, min: 1, max: 118, color: 'text-rose-300' },
+                  { label: t('Neutrons (n⁰)', 'نوترون (n⁰)'), value: atomNeutrons, setter: setAtomNeutrons, min: 0, max: 200, color: 'text-emerald-300' },
+                  { label: t('Electrons (e⁻)', 'الکترون (e⁻)'), value: atomElectrons, setter: setAtomElectrons, min: 0, max: 118, color: 'text-sky-300' }
+                ].map(field => (
+                  <label key={field.label} className="block rounded-2xl bg-slate-950 border border-slate-800 p-4 space-y-2">
+                    <span className={`text-sm font-bold ${field.color}`}>{field.label}</span>
+                    <input type="number" min={field.min} max={field.max} step="1" value={field.value}
+                      onChange={event => field.setter(Math.max(field.min, Math.min(field.max, Number.parseInt(event.target.value, 10) || 0)))}
+                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-3 text-2xl font-black text-white outline-none focus:border-cyan-400" />
+                  </label>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-5">
+                <div className="rounded-3xl bg-cyan-950/40 border border-cyan-500/40 min-h-[180px] flex flex-col items-center justify-center p-5">
+                  <span className="text-xs text-cyan-200">{t('Element symbol', 'نماد عنصر')}</span>
+                  <strong className="text-6xl text-cyan-300 font-black">{element?.s || '—'}</strong>
+                  <span className="text-sm text-slate-200">{element ? t(element.nameEN, element.nameFA) : t('Unknown element', 'عنصر ناشناخته')}</span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div className="rounded-2xl bg-slate-950 p-4 border border-slate-800"><span className="text-xs text-slate-400">{t('Atomic number', 'عدد اتمی')}</span><p className="text-2xl font-bold text-white mt-1">{atomProtons}</p></div>
+                  <div className="rounded-2xl bg-slate-950 p-4 border border-slate-800"><span className="text-xs text-slate-400">{t('Mass number', 'عدد جرمی')}</span><p className="text-2xl font-bold text-white mt-1">{massNumber}</p></div>
+                  <div className="rounded-2xl bg-slate-950 p-4 border border-slate-800"><span className="text-xs text-slate-400">{t('Net charge', 'بار خالص')}</span><p className="text-2xl font-bold text-white mt-1">{charge > 0 ? `+${charge}` : charge}</p></div>
+                  <div className="rounded-2xl bg-slate-950 p-4 border border-slate-800"><span className="text-xs text-slate-400">{t('Element', 'عنصر')}</span><p className="text-sm font-bold text-cyan-300 mt-2">{element ? t(element.nameEN, element.nameFA) : '—'}</p></div>
+                  <div className="rounded-2xl bg-slate-950 p-4 border border-slate-800"><span className="text-xs text-slate-400">{t('Particle count', 'مجموع ذرات زیراتمی')}</span><p className="text-2xl font-bold text-white mt-1">{atomProtons + atomNeutrons + atomElectrons}</p></div>
+                  <div className="rounded-2xl bg-slate-950 p-4 border border-slate-800"><span className="text-xs text-slate-400">{t('Electron state', 'وضعیت الکترونی')}</span><p className="text-sm font-bold text-sky-300 mt-2">{chargeLabel}</p></div>
+                </div>
+              </div>
+
+              <div className={`rounded-2xl p-4 border ${stability === 'stable' ? 'bg-emerald-950/30 border-emerald-500/40' : stability === 'unstable' ? 'bg-rose-950/30 border-rose-500/40' : 'bg-amber-950/30 border-amber-500/40'}`}>
+                <strong className="text-sm text-white">{t('Nuclear stability', 'پایداری هسته')}</strong>
+                <p className="text-sm mt-1 text-slate-200">{stability === 'stable'
+                  ? t('This isotope is listed as stable in the built-in reference set.', 'این ایزوتوپ در فهرست مرجع داخلی به‌عنوان پایدار ثبت شده است.')
+                  : stability === 'unstable'
+                    ? t('This isotope is not in the stable-isotope list for this element; it is treated as radioactive.', 'این ایزوتوپ در فهرست ایزوتوپ‌های پایدار این عنصر نیست و پرتوزا در نظر گرفته می‌شود.')
+                    : t('Stability data for this isotope is not included in the current reference set; no conclusion is shown.', 'اطلاعات پایداری این ایزوتوپ در مرجع فعلی موجود نیست؛ بنابراین نتیجه قطعی نمایش داده نمی‌شود.')}</p>
+                <p className="text-[11px] text-slate-400 mt-2">{t('Note: the stability reference covers selected common isotopes, not every isotope.', 'توجه: مرجع پایداری فقط ایزوتوپ‌های منتخب و رایج را پوشش می‌دهد، نه همه ایزوتوپ‌ها.')}</p>
+              </div>
+            </section>
+          );
+        })()}
         
         {activeTab === 'acidbase' && (
           <AcidBaseLab lang={lang} onLog={(title, details) => addLog(title, details)} onXP={(amount, reason) => addXP(amount, reason)} />
@@ -905,3 +988,5 @@ export default function App() {
     </div>
   );
 }
+
+
