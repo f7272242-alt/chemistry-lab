@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   FlaskConical,
   Languages,
+  Lightbulb,
   ListFilter,
   Plus,
   RotateCcw,
