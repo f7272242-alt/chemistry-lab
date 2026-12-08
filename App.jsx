@@ -1,16 +1,22 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import AcidBaseLab from './AcidBaseLab.jsx';
 import ChemistryAcademy, { LESSONS as ACADEMY_LESSONS, QUESTIONS as ACADEMY_QUESTIONS } from './ChemistryAcademy.jsx';
 import { CHEMICALS as ACID_BASE_CHEMICALS, EQUIPMENT as ACID_BASE_EQUIPMENT, REACTIONS as ACID_BASE_REACTIONS } from './AcidBaseLab.jsx';
 import {
-  VolumeX,
-  Play,
-  MessageSquare,
+  AlertTriangle,
+  Atom,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  FlaskConical,
+  Languages,
   ListFilter,
-  TestTube,
-  Lightbulb,
-  UserCheck,
-  Scale
+  Plus,
+  RotateCcw,
+  Search,
+  Volume2,
+  VolumeX,
+  Zap,
 } from 'lucide-react';
 // ==========================================
 // 1. DATASETS: PERIODIC TABLE (118 ELEMENTS) & REACTION DATA
@@ -194,11 +200,7 @@ const VALIDATED_REACTIONS = [
     reactants: { "HCl": 1, "NaOH": 1 },
     tempRequired: 20,
     products: { "NaCl": 1, "H2O": 1 },
-    eq: "HCl + NaOH ➔ NaCimport React, { useState, useEffect, useRef, useMemo } from 'react';
-import AcidBaseLab from './AcidBaseLab.jsx';
-import ChemistryAcademy, { LESSONS as ACADEMY_LESSONS, QUESTIONS as ACADEMY_QUESTIONS } from './ChemistryAcademy.jsx';
-import { CHEMICALS as ACID_BASE_CHEMICALS, EQUIPMENT as ACID_BASE_EQUIPMENT, REACTIONS as ACID_BASE_REACTIONS } from './AcidBaseLab.jsx';
-import AIChat frl + H₂O",
+    eq: "HCl + NaOH → NaCl + H2O",
     colorChange: "rgba(244, 63, 94, 0.15)", // Goes from vibrant pink phenolphthalein to clear neutral
     effervescence: false,
     ppt: null,
@@ -298,9 +300,6 @@ export default function App() {
   const [quizSelectedOption, setQuizSelectedOption] = useState(null);
   const [quizAnswerChecked, setQuizAnswerChecked] = useState(false);
 
-  // AI Tutor Drawer State
-  const [aiOpen, setAiOpen] = useState(false);
-
   // Handle XP Gains
   const addXP = (amount, reason) => {
     setUserXP(prev => {
@@ -322,25 +321,6 @@ export default function App() {
 
   // Helper for bilingual texts
   const t = (en, fa) => (lang === 'FA' ? fa : en);
-
-  // Snapshot of the actual bundled site knowledge sent to the private AI server.
-  const siteContext = useMemo(() => ({
-    website: 'Chemistry Lab: Atom to Molecule',
-    language: ['Persian', 'English'],
-    features: ['Periodic table UI with 118 tiles (some entries are generated placeholders, not verified element records)', 'Molecule builder', 'Acid-base educational simulator', 'Chemistry academy lessons and quizzes', 'Personal experiment notebook', 'XP and levels', 'AI tutor and reviewed knowledge additions'],
-    verifiedElementRecords: DETAILED_ELEMENTS,
-    periodicTable: ALL_ELEMENTS.map(element => ({ ...element, isVerifiedRecord: DETAILED_ELEMENTS.some(record => record.n === element.n) })),
-    compounds: KNOWN_COMPOUNDS,
-    acidBaseChemicalCatalogue: ACID_BASE_CHEMICALS,
-    acidBaseEquipment: ACID_BASE_EQUIPMENT.map(({ id, fa, en, desc }) => ({ id, fa, en, desc })),
-    acidBaseReactions: ACID_BASE_REACTIONS,
-    academyLessons: ACADEMY_LESSONS.map(({ id, title, en, level, summary, body, example, mistake, safety }) => ({ id, title, en, level, summary, body, example, mistake, safety })),
-    academyQuiz: ACADEMY_QUESTIONS,
-    registeredReactions: VALIDATED_REACTIONS.map(r => ({ id: r.id, nameFA: r.nameFA, nameEN: r.nameEN, reactants: r.reactants, products: r.products, equation: r.eq, explanationFA: r.explanationFA })),
-    academyTopics: ['ساختار اتم و ایزوتوپ‌ها', 'جدول تناوبی و روندها', 'پیوندهای شیمیایی و شکل مولکول', 'مول و جرم مولی', 'معادله‌نویسی و موازنه واکنش', 'اسیدها و بازها', 'تعادل شیمیایی', 'سرعت واکنش', 'انرژی و آنتالپی', 'اکسایش و کاهش', 'شیمی آلی و گروه‌های عاملی', 'محلول و غلظت', 'گازها', 'انحلال‌پذیری', 'طیف‌سنجی', 'بیوشیمی', 'شیمی هسته‌ای', 'مواد و پلیمرها', 'روش علمی'],
-    aiKnowledgePolicy: 'Use the full supplied site snapshot, including lessons, verified element records, compound catalogue, acid-base chemicals, equipment, reactions and approved knowledge additions. Clearly distinguish site content from general model knowledge. Never claim missing pages or experiments exist.',
-    note: 'This is a snapshot of the shipped project data, not a claim that it is a complete chemistry database.'
-  }), []);
 
   // ==========================================
   // BUILDER LOGIC
@@ -492,14 +472,7 @@ export default function App() {
             <span>{lang === 'EN' ? 'فارسی' : 'English'}</span>
           </button>
 
-          {/* AI Assistant Button */}
-          <button 
-            onClick={() => setAiOpen(!aiOpen)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white text-xs font-bold shadow-md shadow-cyan-900/30 transition"
-          >
-            <Sparkles className="w-4 h-4 text-amber-300 animate-spin" />
-            <span>{t("Dr. Atomus AI", "هوش مصنوعی")}</span>
-          </button>
+
         </div>
       </header>
 
@@ -923,8 +896,6 @@ export default function App() {
 
       </main>
 
-      <AIChat open={aiOpen} onClose={() => setAiOpen(false)} lang={lang} siteContext={siteContext} />
-
       {/* FOOTER */}
       <footer className="border-t border-slate-800/80 bg-[#0b0f19] py-4 text-center text-xs text-slate-500">
         <p>{t("Chemistry Lab: Atom to Molecule • Built for Scientific Exploration", "آزمایشگاه شیمی: از اتم تا مولکول • طراحی شده برای کاوش علمی")}</p>
@@ -933,8 +904,4 @@ export default function App() {
     </div>
   );
 }
-      </footer>
 
-    </div>
-  );
-}
