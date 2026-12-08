@@ -75,3 +75,8 @@ AI_SERVER_PORT=3001
 - پیشنهادهای دانشنامه تا زمان تأیید به محتوای تأییدشده اضافه نمی‌شوند.
 - پاسخ‌های مهم را با منابع معتبر مانند PubChem، NIST Chemistry WebBook و IUPAC بررسی کن.
 - دربارهٔ مواد بسیار خطرناک، گازهای سمی، مواد منفجره و واکنش‌های آسیب‌زا فقط توضیح مفهومی و شبیه‌سازی غیرعملیاتی ارائه می‌شود.
+
+
+## ساخت نسخه اندروید (APK)
+
+راهنمای کامل در فایل `ANDROID_BUILD_FA.md` قرار دارد. این پروژه با Capacitor آماده شده است. ابتدا `npm install`، سپس `npm run build:android`، `npx cap add android`، `npx cap sync android` و `npx cap open android` را اجرا کن.

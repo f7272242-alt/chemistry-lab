@@ -1,0 +1,5 @@
+{
+  "appId": "com.chemistryplus.app",
+  "appName": "Chemistry Plus",
+  "webDir": "dist"
+}

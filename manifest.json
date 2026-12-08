@@ -1,17 +1,31 @@
 {
-  "background_color": "#ffffff",
-  "dir": "rtl",
-  "display": "standalone",
-  "name": "Chemistry Plus",
-  "orientation": "any",
-  "scope": "/chemistry-lab/",
-  "short_name": "Chemistry+",
-  "start_url": "/chemistry-lab/",
-  "theme_color": "#123c5e",
   "id": "/chemistry-lab/",
-  "description": "An educational chemistry learning platform",
+  "name": "Chemistry Lab | آزمایشگاه شیمی",
+  "short_name": "Chemistry Lab",
+  "description": "پلتفرم آموزشی شیمی، جدول تناوبی و ابزارهای یادگیری",
   "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#123c5e",
   "categories": [
-    "health"
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
