@@ -1,0 +1,17 @@
+{
+  "background_color": "#ffffff",
+  "dir": "rtl",
+  "display": "standalone",
+  "name": "Chemistry Plus",
+  "orientation": "any",
+  "scope": "/chemistry-lab/",
+  "short_name": "Chemistry+",
+  "start_url": "/chemistry-lab/",
+  "theme_color": "#123c5e",
+  "id": "/chemistry-lab/",
+  "description": "An educational chemistry learning platform",
+  "lang": "fa",
+  "categories": [
+    "health"
+  ]
+}
