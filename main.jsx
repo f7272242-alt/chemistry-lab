@@ -6,3 +6,10 @@ import './styles.css';
 createRoot(document.getElementById('root')).render(
   <React.StrictMode><App /></React.StrictMode>
 );
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/chemistry-lab/sw.js")
+      .then(() => console.log("Chemistry Plus Offline Ready"))
+      .catch((error) => console.error("Service Worker Error:", error));
+  });
+}
