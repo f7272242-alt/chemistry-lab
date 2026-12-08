@@ -73,7 +73,7 @@ const generateFullPeriodicTable = () => {
 
   // Canonical English and Persian names for all 118 elements, keyed by symbol.
   const ELEMENT_NAMES = {
-    H: ["Hydrogen", "هیدروژن"], He: ["Helium", "هلیوم"], Li: ["Lithium", "لیتیم"], Be: ["Beryllium", "بریلیم"],
+    H: ["Hydrogen", "هیدروژن"], He: ["Helium", "هلیوم"], Li: ["Lithium", "لیتیوم"], Be: ["Beryllium", "بریلیوم"],
     B: ["Boron", "بور"], C: ["Carbon", "کربن"], N: ["Nitrogen", "نیتروژن"], O: ["Oxygen", "اکسیژن"],
     F: ["Fluorine", "فلوئور"], Ne: ["Neon", "نئون"], Na: ["Sodium", "سدیم"], Mg: ["Magnesium", "منیزیم"],
     Al: ["Aluminium", "آلومینیوم"], Si: ["Silicon", "سیلیسیم"], P: ["Phosphorus", "فسفر"], S: ["Sulfur", "گوگرد"],
@@ -88,7 +88,7 @@ const generateFullPeriodicTable = () => {
     In: ["Indium", "ایندیم"], Sn: ["Tin", "قلع"], Sb: ["Antimony", "آنتیموان"], Te: ["Tellurium", "تلوریم"],
     I: ["Iodine", "ید"], Xe: ["Xenon", "زنون"], Cs: ["Caesium", "سزیم"], Ba: ["Barium", "باریم"],
     La: ["Lanthanum", "لانتان"], Ce: ["Cerium", "سریم"], Pr: ["Praseodymium", "پراسئودیمیم"], Nd: ["Neodymium", "نئودیمیم"],
-    Pm: ["Promethium", "پرومتیم"], Sm: ["Samarium", "ساماریم"], Eu: ["Europium", "اروپیم"], Gd: ["Gadolinium", "گادولینیم"],
+    Pm: ["Promethium", "پرومتیوم"], Sm: ["Samarium", "ساماریم"], Eu: ["Europium", "اروپیم"], Gd: ["Gadolinium", "گادولینیم"],
     Tb: ["Terbium", "تربیم"], Dy: ["Dysprosium", "دیسپروزیم"], Ho: ["Holmium", "هولمیم"], Er: ["Erbium", "اربیم"],
     Tm: ["Thulium", "تولیم"], Yb: ["Ytterbium", "ایتربیم"], Lu: ["Lutetium", "لوتتیم"], Hf: ["Hafnium", "هافنیم"],
     Ta: ["Tantalum", "تانتالوم"], W: ["Tungsten", "تنگستن"], Re: ["Rhenium", "رنیم"], Os: ["Osmium", "اسمیم"],
@@ -96,12 +96,12 @@ const generateFullPeriodicTable = () => {
     Tl: ["Thallium", "تالیم"], Pb: ["Lead", "سرب"], Bi: ["Bismuth", "بیسموت"], Po: ["Polonium", "پولونیم"],
     At: ["Astatine", "استاتین"], Rn: ["Radon", "رادون"], Fr: ["Francium", "فرانسیم"], Ra: ["Radium", "رادیم"],
     Ac: ["Actinium", "اکتینیم"], Th: ["Thorium", "توریم"], Pa: ["Protactinium", "پروتاکتینیم"], U: ["Uranium", "اورانیم"],
-    Np: ["Neptunium", "نپتونیم"], Pu: ["Plutonium", "پلوتونیم"], Am: ["Americium", "آمریسیم"], Cm: ["Curium", "کوریوم"],
-    Bk: ["Berkelium", "برکلیم"], Cf: ["Californium", "کالیفرنیم"], Es: ["Einsteinium", "اینشتینیم"], Fm: ["Fermium", "فرمیم"],
-    Md: ["Mendelevium", "مندلیفیم"], No: ["Nobelium", "نوبلیم"], Lr: ["Lawrencium", "لورنسیم"], Rf: ["Rutherfordium", "رادرفوردیم"],
+    Np: ["Neptunium", "نپتونیم"], Pu: ["Plutonium", "پلوتونیم"], Am: ["Americium", "آمریسیوم"], Cm: ["Curium", "کوریم"],
+    Bk: ["Berkelium", "برکلیوم"], Cf: ["Californium", "کالیفرنیوم"], Es: ["Einsteinium", "اینشتینیوم"], Fm: ["Fermium", "فرمیوم"],
+    Md: ["Mendelevium", "مندلیویوم"], No: ["Nobelium", "نوبلیوم"], Lr: ["Lawrencium", "لورنسیم"], Rf: ["Rutherfordium", "رادرفوردیم"],
     Db: ["Dubnium", "دوبنیم"], Sg: ["Seaborgium", "سیبورگیم"], Bh: ["Bohrium", "بوریم"], Hs: ["Hassium", "هاسیم"],
-    Mt: ["Meitnerium", "مایتنریم"], Ds: ["Darmstadtium", "دارمشتاتیم"], Rg: ["Roentgenium", "رونتگنیم"], Cn: ["Copernicium", "کوپرنیسیم"],
-    Nh: ["Nihonium", "نیهونیم"], Fl: ["Flerovium", "فلروویم"], Mc: ["Moscovium", "مسکوویم"], Lv: ["Livermorium", "لیورموریم"],
+    Mt: ["Meitnerium", "مایتنریوم"], Ds: ["Darmstadtium", "دارمشتادتیوم"], Rg: ["Roentgenium", "رونتگنیوم"], Cn: ["Copernicium", "کوپرنیسیوم"],
+    Nh: ["Nihonium", "نیهونیم"], Fl: ["Flerovium", "فلروویوم"], Mc: ["Moscovium", "مسکوویوم"], Lv: ["Livermorium", "لیورموریوم"],
     Ts: ["Tennessine", "تنسین"], Og: ["Oganesson", "اوگانسون"]
   };
 
@@ -677,11 +677,11 @@ export default function App() {
 
             {/* Periodic Table Grid */}
             <div className="bg-[#0f172a]/90 p-4 rounded-3xl border border-slate-800 shadow-2xl overflow-x-auto">
-              <div className="min-w-[1050px]">
-                <div className="grid gap-1.5 mb-2 text-center text-xs text-slate-300" style={{ gridTemplateColumns: 'repeat(18, minmax(0, 1fr))' }}>
+              <div className="min-w-[1050px]" dir="ltr" style={{ direction: "ltr" }}>
+                <div dir="ltr" className="grid gap-1.5 mb-2 text-center text-xs text-slate-300" style={{ direction: "ltr", gridTemplateColumns: 'repeat(18, minmax(0, 1fr))' }}>
                   {Array.from({ length: 18 }, (_, index) => <div key={index + 1}>{index + 1}</div>)}
                 </div>
-                <div className="grid auto-rows-[76px] gap-1.5 text-center" style={{ gridTemplateColumns: 'repeat(18, minmax(0, 1fr))', gridTemplateRows: 'repeat(7, 76px)' }}>
+                <div dir="ltr" className="grid auto-rows-[76px] gap-1.5 text-center" style={{ direction: "ltr", gridTemplateColumns: 'repeat(18, minmax(0, 1fr))', gridTemplateRows: 'repeat(7, 76px)' }}>
                 {ALL_ELEMENTS.filter(elem => elem.period <= 7).map(elem => {
                   const query = ptSearch.trim().toLowerCase();
                   const matchSearch = !query ||
@@ -718,7 +718,7 @@ export default function App() {
                 })}
                 </div>
 
-                <div className="mt-5 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1.5 text-center items-center">
+                <div dir="ltr" className="mt-5 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1.5 text-center items-center" style={{ direction: "ltr" }}>
                   <div className="col-span-3 text-[10px] text-slate-400 text-right pr-2">{t('Lanthanides', 'لانتانیدها')}</div>
                   {ALL_ELEMENTS.filter(elem => elem.cat === 'lanthanide').map(elem => {
                     const query = ptSearch.trim().toLowerCase();
@@ -729,7 +729,7 @@ export default function App() {
                     </button>;
                   })}
                 </div>
-                <div className="mt-2 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1.5 text-center items-center">
+                <div dir="ltr" className="mt-2 grid grid-cols-[repeat(18,minmax(0,1fr))] gap-1.5 text-center items-center" style={{ direction: "ltr" }}>
                   <div className="col-span-3 text-[10px] text-slate-400 text-right pr-2">{t('Actinides', 'اکتینیدها')}</div>
                   {ALL_ELEMENTS.filter(elem => elem.cat === 'actinide').map(elem => {
                     const query = ptSearch.trim().toLowerCase();
@@ -1056,6 +1056,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
